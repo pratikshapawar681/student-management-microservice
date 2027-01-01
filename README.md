@@ -1,32 +1,32 @@
 
-# Flask REST API Microservice
+# Student Management Microservice
 
 A lightweight containerized REST API application developed using Python, Flask and Docker.
 
-The project demonstrates backend development, REST API routing, JSON responses, query parameter handling, HTTP status codes and containerized application deployment through employee, product, weather and student result services.
+The project demonstrates microservice fundamentals, backend development, REST API routing, JSON responses, query parameter handling and HTTP error handling through employee, product, weather and student result services.
 
 ## Project Objectives
 
-- Develop lightweight REST APIs using Flask.
-- Implement multiple service categories within a backend application.
-- Handle HTTP GET requests and query parameters.
+- Develop REST APIs using Python and Flask.
+- Implement multiple logical services within a backend application.
+- Handle HTTP requests and query parameters.
 - Return structured JSON responses.
 - Implement resource-not-found error handling.
-- Containerize a Python application using Docker.
-- Demonstrate portable backend application execution.
+- Containerize the application using Docker.
+- Demonstrate portable backend application deployment.
 
 ## Features
 
-- Employee information retrieval
+- Single employee information retrieval
 - Multiple employee records retrieval
 - Product lookup using product ID
 - Product price and stock information
 - Simulated weather information
 - Student result lookup using roll number
 - Student marks and grade retrieval
-- Default query parameter values
+- Default query parameter handling
 - HTTP 404 error handling
-- JSON-based API responses
+- Structured JSON responses
 - Docker containerization
 
 ## Technology Stack
@@ -39,8 +39,8 @@ The project demonstrates backend development, REST API routing, JSON responses, 
 | Backend Framework | Flask 3.1.3 |
 | API Architecture | REST |
 | Response Format | JSON |
-| Containerization | Docker |
 | Data Storage | Python Dictionaries and Lists |
+| Containerization | Docker |
 | Development Environment | VS Code |
 | Version Control | Git and GitHub |
 
@@ -48,10 +48,10 @@ The project demonstrates backend development, REST API routing, JSON responses, 
 
 ```mermaid
 flowchart TD
-    A[Client - Browser or API Testing Tool] --> B[HTTP GET Request]
-    B --> C[Flask REST API]
+    A[Client - Browser or Postman] --> B[HTTP GET Request]
 
     subgraph Docker Container
+        B --> C[Flask Application - Port 5000]
         C --> D[Employee Service]
         C --> E[Product Service]
         C --> F[Weather Service]
@@ -68,6 +68,15 @@ flowchart TD
     J --> A
 ```
 
+## Service Modules
+
+| Service | Functionality |
+|---|---|
+| Employee Service | Retrieves employee information and employee lists |
+| Product Service | Retrieves product details using product ID |
+| Weather Service | Returns simulated weather information |
+| Student Result Service | Retrieves student marks and grades using roll number |
+
 ## API Documentation
 
 Base URL:
@@ -80,9 +89,9 @@ http://localhost:5000
 |---|---|---|
 | GET | /employee | Retrieve a single employee |
 | GET | /employees | Retrieve all employee records |
-| GET | /product | Retrieve product information |
+| GET | /product?id=2 | Retrieve product details |
 | GET | /weather | Retrieve simulated weather information |
-| GET | /result | Retrieve student examination results |
+| GET | /result?roll=102 | Retrieve student results |
 
 ### 1. Employee Service
 
@@ -138,9 +147,9 @@ Endpoint:
 
 GET /product?id=2
 
-Query parameter:
+Query parameters:
 
-| Parameter | Type | Default |
+| Parameter | Type | Default Value |
 |---|---|---|
 | id | Integer | 1 |
 
@@ -155,7 +164,7 @@ Example response:
 }
 ```
 
-Available product IDs:
+Available products:
 
 | ID | Product | Price | Stock |
 |---|---|---|---|
@@ -163,7 +172,7 @@ Available product IDs:
 | 2 | Mouse | 800 | 50 |
 | 3 | Keyboard | 1500 | 30 |
 
-If a product does not exist:
+Error-handling example:
 
 GET /product?id=99
 
@@ -191,8 +200,8 @@ Example response:
 }
 ```
 
-The weather information is static sample data.
-It is not retrieved from a live weather API.
+This endpoint returns static sample weather information.
+It does not use a live weather API.
 
 ### 5. Student Result Service
 
@@ -200,9 +209,9 @@ Endpoint:
 
 GET /result?roll=102
 
-Query parameter:
+Query parameters:
 
-| Parameter | Type | Default |
+| Parameter | Type | Default Value |
 |---|---|---|
 | roll | String | 101 |
 
@@ -225,7 +234,7 @@ Available student records:
 | 102 | Priya | 92 | A+ |
 | 103 | Rahul | 76 | B+ |
 
-If a student does not exist:
+Error-handling example:
 
 GET /result?roll=999
 
@@ -248,7 +257,7 @@ HTTP Status: 404 Not Found
 ## Project Structure
 
 ```text
-flask-rest-api-microservice/
+student-management-microservice/
 ├── app.py
 ├── Dockerfile
 ├── requirements.txt
@@ -257,18 +266,34 @@ flask-rest-api-microservice/
 └── README.md
 ```
 
-The virtual environment is excluded from version control.
+### File Description
+
+| File | Description |
+|---|---|
+| app.py | Flask application and REST API endpoints |
+| Dockerfile | Docker image configuration |
+| requirements.txt | Version-pinned Python dependencies |
+| .gitignore | Excludes virtual environments and unnecessary files |
+| .dockerignore | Excludes unnecessary Docker build files |
+| README.md | Project documentation |
 
 ## Installation and Local Execution
 
-### 1. Clone the Repository
+### Prerequisites
+
+- Python
+- pip
+- Git
+- Docker Desktop (optional for local execution)
+
+### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/pratikshapawar681/flask-rest-api-microservice.git
-cd flask-rest-api-microservice
+git clone https://github.com/pratikshapawar681/student-management-microservice.git
+cd student-management-microservice
 ```
 
-### 2. Create a Virtual Environment
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv venv
@@ -286,13 +311,13 @@ Activate on Linux or macOS:
 source venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### Step 3: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the Flask Application
+### Step 4: Run the Application
 
 ```bash
 python app.py
@@ -300,15 +325,15 @@ python app.py
 
 The application listens on port 5000.
 
-Test an available endpoint:
+Open the following URL in a browser:
 
 http://localhost:5000/employee
 
-The root URL is not configured as an endpoint.
+Note: The root URL is not configured as an API endpoint.
 
 ## Docker Deployment
 
-The project includes a Dockerfile that defines:
+The application includes a Dockerfile configured with:
 
 - Python 3.11 base image
 - Application working directory
@@ -317,29 +342,29 @@ The project includes a Dockerfile that defines:
 - Port 5000 exposure
 - Flask application startup command
 
-### 1. Build the Docker Image
+### Step 1: Build the Docker Image
 
 ```bash
-docker build -t flask-rest-api-microservice .
+docker build -t student-management-microservice .
 ```
 
-### 2. Run the Docker Container
+### Step 2: Run the Docker Container
 
 ```bash
-docker run --rm -p 5000:5000 flask-rest-api-microservice
+docker run --rm -p 5000:5000 student-management-microservice
 ```
 
-### 3. Access the API
+### Step 3: Access the Application
 
 http://localhost:5000/employees
 
-### 4. View Running Containers
+### Step 4: View Running Containers
 
 ```bash
 docker ps
 ```
 
-### 5. Stop the Container
+### Step 5: Stop the Container
 
 ```bash
 docker stop <container_id>
@@ -347,59 +372,83 @@ docker stop <container_id>
 
 ## API Testing
 
-The API can be tested using a web browser,
-Postman, cURL or PowerShell.
+The application can be tested using a web browser,
+Postman or cURL.
 
-Example cURL commands:
+### Successful Request Examples
 
 ```bash
 curl http://localhost:5000/employee
+
 curl http://localhost:5000/employees
+
 curl "http://localhost:5000/product?id=2"
+
 curl http://localhost:5000/weather
+
 curl "http://localhost:5000/result?roll=102"
 ```
 
-Error-handling tests:
+On Windows PowerShell, use curl.exe if curl is
+mapped to Invoke-WebRequest.
+
+### Error-Handling Tests
 
 ```bash
 curl -i "http://localhost:5000/product?id=99"
+
 curl -i "http://localhost:5000/result?roll=999"
 ```
 
+### Expected Test Results
+
+| Test Case | Expected Result | HTTP Status |
+|---|---|---|
+| Retrieve employee | Employee JSON object | 200 |
+| Retrieve employees | Employee JSON array | 200 |
+| Valid product ID | Product information | 200 |
+| Invalid product ID | Product not found | 404 |
+| Retrieve weather | Simulated weather information | 200 |
+| Valid student roll number | Student result | 200 |
+| Invalid student roll number | Student not found | 404 |
+
 ## Key Learning Outcomes
 
-- Flask application development
-- REST API design
+- Python backend application development
+- Flask framework fundamentals
+- REST API development
 - HTTP request handling
-- Query parameter processing
 - JSON serialization
+- Query parameter processing
 - HTTP status codes
 - Backend error handling
-- Docker image creation
+- Microservice architecture fundamentals
+- Docker containerization
 - Container networking and port mapping
-- Dependency management
-- Git version control
+- Python dependency management
+- Git and GitHub version control
 
 ## Limitations
 
 - Uses static sample data.
 - No persistent database is connected.
 - Only GET-based resource retrieval is implemented.
-- Create, update and delete operations are not implemented.
+- Complete CRUD operations are not implemented.
 - Authentication and authorization are not implemented.
 - Weather information is simulated.
-- All service categories run within one Flask application.
-- Uses the Flask development server rather than a production WSGI server.
+- All services run within a single Flask application.
+- Uses the Flask development server rather than a
+  production WSGI server.
 
 ## Future Enhancements
 
-- Implement complete CRUD operations.
+- Implement complete student CRUD operations.
 - Integrate PostgreSQL or SQLite.
-- Add JWT-based authentication.
+- Add student attendance management.
+- Add JWT-based authentication and authorization.
 - Integrate a real-time weather API.
-- Implement input validation.
-- Add automated API tests using Pytest.
+- Improve input validation.
+- Implement automated testing using Pytest.
 - Add Swagger or OpenAPI documentation.
 - Separate services into independently deployed containers.
 - Implement Docker Compose orchestration.
@@ -408,10 +457,12 @@ curl -i "http://localhost:5000/result?roll=999"
 
 ## Author
 
-Pratiksha Pawar
+**Pratiksha Pawar**
 
 B.Tech Computer Science and Engineering
-Artificial Intelligence and Edge Computing
+
+Specialization: Artificial Intelligence and Edge Computing
+
 MIT ADT University, Pune
 
 GitHub: https://github.com/pratikshapawar681
@@ -420,5 +471,6 @@ GitHub: https://github.com/pratikshapawar681
 
 This project is an educational backend development
 and containerization prototype using sample data.
-It is intended to demonstrate REST API fundamentals
-and Docker-based application deployment.
+
+It demonstrates REST API fundamentals, logical service
+organization and Docker-based application deployment.
